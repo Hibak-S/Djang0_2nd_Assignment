@@ -1,0 +1,20 @@
+{% extends "attendance/base.html" %}
+
+{% block content %}
+    {% if object %}
+        <h2>Update Attendance Record</h2>
+    {% else %}
+        <h2>Add New Attendance Record</h2>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit" class="btn">
+            {% if object %}Update{% else %}Save{% endif %}
+        </button>
+        <a href="{% url 'record_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "attendance/base.html" %}
+
+{% block content %}
+    <h2>Record Details</h2>
+    <p><strong>Student:</strong> {{ object.student_name }}</p>
+    <p><strong>ID:</strong> {{ object.student_id }}</p>
+    <p><strong>Date:</strong> {{ object.date }}</p>
+    <p><strong>Status:</strong> {% if object.is_present %}Present{% else %}Absent{% endif %}</p>
+    
+    <hr>
+    
+    <a href="{% url 'record_update' object.pk %}" class="btn">Edit This Record</a>
+    <a href="{% url 'record_delete' object.pk %}" class="btn btn-danger">Delete This Record</a>
+    <a href="{% url 'record_list' %}" class="btn btn-secondary">Back to List</a>
+{% endblock %}

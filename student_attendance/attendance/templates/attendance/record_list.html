@@ -1,0 +1,40 @@
+{% extends "attendance/base.html" %}
+
+{% block content %}
+    <h2>All Attendance Records</h2>
+    <a href="{% url 'record_create' %}" class="btn">Add New Record</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Student Name</th>
+                <th>Student ID</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+                <tr>
+                    <td>{{ record.date }}</td>
+                    <td>
+                        <a href="{% url 'record_detail' record.pk %}">
+                            {{ record.student_name }}
+                        </a>
+                    </td>
+                    <td>{{ record.student_id }}</td>
+                    <td>{% if record.is_present %}Present{% else %}Absent{% endif %}</td>
+                    <td class="actions">
+                        <a href="{% url 'record_update' record.pk %}">Edit</a>
+                        <a href="{% url 'record_delete' record.pk %}">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">No attendance records found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
